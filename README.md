@@ -1,48 +1,33 @@
-# The Sports Hub – v1.0
+# Sports Hub
 
-Standalone frontend client for football fixtures and match details built with React, Vite, TypeScript and Tailwind CSS.  
-Data is sourced from the public [TheSportsDB](https://www.thesportsdb.com/) API.
+Football fixtures and match details — React, Vite, TypeScript, Tailwind.
 
-## Getting started
+## Quick start
 
 ```bash
-cd sports-hub
 npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
+Open `http://localhost:5173`.
 
-## Tech stack
+## Features
 
-- React 18 + TypeScript
-- Vite
-- React Router
-- Tailwind CSS (custom dark theme)
+- **Dashboard** — Fixtures and results; filter by date and competition.
+- **Match detail** — Header (teams, score, cards, status) and **Events** timeline (goals, cards, subs, corners, etc.).
+- **Theme** — Dark / light toggle (bottom-right).
+- **Data source** — Toggle between **Remote** (API) and **Local** (offline) in the same floating panel.
 
-## Core screens
+## Why offline mode
 
-- **Dashboard (/)**  
-  - Sidebar navigation and competition header.  
-  - Top header with Matches / Standings tabs and filters.  
-  - Upcoming fixtures and recent results with match cards.  
-  - Data is refreshed every 20 seconds to simulate a live feed.
+The external APIs (TheSportsDB / API-Sports) were not comfortable for reliable development and demo (rate limits, incomplete or missing timeline data). So an **offline mode** is implemented: when you switch to **Local** in the app, fixtures and the match detail (including the full events timeline) are served from local JSON. This gives reviewers a consistent, fast experience without depending on the API.
 
-- **Match details (/match/:eventId)**  
-  - Head‑to‑head score header with teams, scores and status.  
-  - Events timeline column showing goals / cards / substitutions where available.
+## Optional: API key
 
-## Environment & API
+Default is **Local** data. To use live APIs:
 
-**Default:** The project uses the free [TheSportsDB](https://www.thesportsdb.com/) API for fixtures and match details. No extra config is required.
-
-**Optional – API-Sports Football v3:** For more reliable fixtures (by date and league), you can use [API-Sports](https://api-sports.io/documentation/football/v3). Get a key at [dashboard.api-football.com](https://dashboard.api-football.com/register), then:
-
-1. Copy `.env.example` to `.env`
-2. Set `VITE_API_FOOTBALL_KEY=your_key`
-3. Restart the dev server
-
-When set, the app uses API-Sports for fixtures and match details (Champions League and Premier League). Leagues and polling are configured in `src/constants/api.ts`.
+- **TheSportsDB** — used automatically when **Remote** is selected (no key).
+- **API-Sports Football** — optional. Copy `.env.example` to `.env` and set `VITE_API_FOOTBALL_KEY=your_key`. When set, **Remote** uses this for fixtures.
 
 ## Build
 
@@ -51,3 +36,12 @@ npm run build
 npm run preview
 ```
 
+---
+
+## For reviewers
+
+- **Repo** — This is the `sports-hub` app only (no parent monorepo). Run everything from this folder.
+- **Review flow** — Use **Local** data (floating switch) to see the full match detail and events timeline without API issues. Open any fixture and go to **Match details** → **Events**.
+- **Design** — Match detail and events section follow the provided Figma (707px width, header + events block, card badges, short connector lines, goal ball icon, theme variables).
+- **Fallback** — If the API returns no timeline for a match, the app falls back to local data so the Events view always shows a full timeline for the design match (Arsenal vs Liverpool).
+- **Theme** — CSS variables in `src/index.css`; dark/light in `[data-theme="dark"]` and `[data-theme="light"]`.
