@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  /* Theme: applied to main content only; navbar stays fixed dark */
+  :root,
+  [data-theme="dark"] {
+    --page-bg: #181921;
+    --page-text: #f5f7ff;
+    --card-bg: #1D1E2B;
+    --card-bg-soft: #232432;
+    --card-border: #292B41;
+    --text-muted: #a3aed0;
+    --live-gradient: linear-gradient(90deg, rgba(0, 255, 165, 0.1) 0%, rgba(17, 24, 39, 0) 30.77%);
+    /* Detail / Timeline */
+    --detail-header-text: #ffffff;
+    --detail-muted: #E5E7EB;
+    --timeline-pill-bg: #26273B;
+    --timeline-pill-text: #ffffff;
+    --timeline-divider: #374151;
+    --detail-badge-bg: #26273B;
+    /* Date strip (mobile) */
+    --date-strip-bg: #181921;
+    --date-strip-date-bg-selected: #26273B;
+    --date-strip-date-text: #ffffff;
+    --date-strip-accent: #00FFA5;
+    --date-strip-calendar-btn-bg: #24252F;
+    --date-strip-overlay: linear-gradient(90deg, #181921 0%, rgba(24, 25, 33, 0) 43.75%, #181921 91.35%);
+    /* Filter tabs */
+    --filter-badge-bg: #181921;
+    --filter-all-text: #1D1E2B;
+    /* Detail page */
+    --detail-bar-bg: #2C273C;
+  }
+
+  [data-theme="light"] {
+    --page-bg: #f8f9fa;
+    --page-text: #1a1d23;
+    --card-bg: #ffffff;
+    --card-bg-soft: #f1f3f5;
+    --card-border: #e1e5e9;
+    --text-muted: #6c757d;
+    --live-gradient: linear-gradient(90deg, rgba(0, 255, 165, 0.08) 0%, rgba(255, 255, 255, 0) 40%);
+    /* Detail / Timeline - light */
+    --detail-header-text: #1a1d23;
+    --detail-muted: #6c757d;
+    --timeline-pill-bg: #e9ecef;
+    --timeline-pill-text: #1a1d23;
+    --timeline-divider: #dee2e6;
+    --detail-badge-bg: #e9ecef;
+    /* Date strip (mobile) - light */
+    --date-strip-bg: #e9ecef;
+    --date-strip-date-bg-selected: #d3e9e2;
+    --date-strip-date-text: #1a1d23;
+    --date-strip-accent: #00c853;
+    --date-strip-calendar-btn-bg: #dee2e6;
+    --date-strip-overlay: linear-gradient(90deg, #e9ecef 0%, rgba(233, 236, 239, 0) 43.75%, #e9ecef 91.35%);
+    /* Filter tabs - light */
+    --filter-badge-bg: #1a1d23;
+    --filter-all-text: #1D1E2B;
+    /* Detail page */
+    --detail-bar-bg: #e9ecef;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--page-bg);
+    color: var(--page-text);
+    @apply antialiased;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+/* Symmetric ping-pong: each half = 40% travel, 5% shrink, 5% extend */
+@keyframes livePulse {
+  /* === RIGHT → LEFT (0–50%) === */
+  0% {
+    transform: translateX(0) scaleX(1);
+    transform-origin: right center;
+  }
+  40% {
+    transform: translateX(-100%) scaleX(1);
+    transform-origin: right center;
+  }
+  45% {
+    transform: translateX(-100%) scaleX(0);
+    transform-origin: left center;
+  }
+  50% {
+    transform: translateX(-100%) scaleX(1);
+    transform-origin: right center;
+  }
+  /* === LEFT → RIGHT (50–100%) === */
+  90% {
+    transform: translateX(0) scaleX(1);
+    transform-origin: right center;
+  }
+  95% {
+    transform: translateX(0) scaleX(0);
+    transform-origin: right center;
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+    transform-origin: right center;
+  }
+}
+
+/* Subtle glow pulse for the left vertical bar when live */
+@keyframes leftBarGlow {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(0, 255, 165, 0.4);
+  }
+  50% {
+    opacity: 0.92;
+    box-shadow: 0 0 12px rgba(0, 255, 165, 0.6);
+  }
+}
+
+/* Horizontally scrollable date strip - mobile (swipeable) */
+.date-strip-scroll {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.date-strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+.date-strip-scroll .date-strip-item {
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+}
+@media (min-width: 768px) {
+  .date-strip-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--card-border) transparent;
+  }
+  .date-strip-scroll::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+  }
+  .date-strip-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .date-strip-scroll::-webkit-scrollbar-thumb {
+    background: var(--card-border);
+    border-radius: 4px;
+  }
+}
