@@ -83,6 +83,16 @@
   }
 }
 
+/* Mobile sidebar: slide in from right */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* Symmetric ping-pong: each half = 40% travel, 5% shrink, 5% extend */
 @keyframes livePulse {
   /* === RIGHT → LEFT (0–50%) === */

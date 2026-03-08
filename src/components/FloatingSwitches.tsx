@@ -6,7 +6,7 @@ export function FloatingSwitches() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 rounded-2xl border p-3 shadow-lg"
+      className="fixed z-40 hidden md:flex flex-col gap-3 rounded-2xl border p-3 shadow-lg min-w-[200px] bottom-6 right-6"
       style={{
         backgroundColor: 'var(--card-bg)',
         borderColor: 'var(--card-border)',

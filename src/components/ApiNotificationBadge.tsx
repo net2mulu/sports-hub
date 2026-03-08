@@ -32,7 +32,7 @@ export function ApiNotificationBadge() {
 
   return (
     <div
-      className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50 px-4 py-3 rounded-lg shadow-lg border max-w-md mx-auto"
+      className="fixed left-4 right-4 bottom-4 md:left-1/2 md:right-auto md:-translate-x-1/2 z-50 px-4 py-3 rounded-lg shadow-lg border md:max-w-md mx-auto min-w-0"
       style={{
         backgroundColor: 'var(--card-bg)',
         borderColor: 'var(--card-border)',

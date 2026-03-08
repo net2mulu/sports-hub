@@ -41,7 +41,7 @@ function readDataSource(): DataSource {
   } catch {
     /* ignore */
   }
-  return 'remote'
+  return 'local'
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {

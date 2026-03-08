@@ -11,6 +11,14 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+## Tech stack
+
+- **React 19** + **TypeScript**
+- **Vite 7** (build tool)
+- **React Router 7**
+- **Tailwind CSS 4** (styling, dark/light theme)
+- **Lucide React** (icons)
+
 ## Features
 
 - **Dashboard** — Fixtures and results; filter by date and competition.
@@ -39,9 +47,7 @@ npm run preview
 ---
 
 ## For reviewers
-
-- **Repo** — This is the `sports-hub` app only (no parent monorepo). Run everything from this folder.
 - **Review flow** — Use **Local** data (floating switch) to see the full match detail and events timeline without API issues. Open any fixture and go to **Match details** → **Events**.
-- **Design** — Match detail and events section follow the provided Figma (707px width, header + events block, card badges, short connector lines, goal ball icon, theme variables).
-- **Fallback** — If the API returns no timeline for a match, the app falls back to local data so the Events view always shows a full timeline for the design match (Arsenal vs Liverpool).
+- **Design** — Match detail and events section follow the provided Figma.
+- **Fallback** — If the API returns no timeline for a match, the app falls back to local data so the Events view always shows a full timeline for the design match.
 - **Theme** — CSS variables in `src/index.css`; dark/light in `[data-theme="dark"]` and `[data-theme="light"]`.
